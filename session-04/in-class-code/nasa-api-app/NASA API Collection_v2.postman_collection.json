@@ -1,0 +1,206 @@
+{
+  "info": {
+    "_postman_id": "a0162919-15ad-4670-9ca6-f70bf9b86595",
+    "name": "NASA API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "30237461",
+    "_collection_link": "https://go.postman.co/collection/30237461-a0162919-15ad-4670-9ca6-f70bf9b86595?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Search Images by Date Range",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{nasa_base_url}}/search?q=moon&media_type=image&year_start=1969&year_end=1972",
+          "host": [
+            "{{nasa_base_url}}"
+          ],
+          "path": [
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "moon"
+            },
+            {
+              "key": "media_type",
+              "value": "image"
+            },
+            {
+              "key": "year_start",
+              "value": "1969"
+            },
+            {
+              "key": "year_end",
+              "value": "1972"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search by Media and Name",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{nasa_base_url}}/search?q=apollo 11&media_type=image&page=1&page_size=10",
+          "host": [
+            "{{nasa_base_url}}"
+          ],
+          "path": [
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "apollo 11"
+            },
+            {
+              "key": "media_type",
+              "value": "image"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "page_size",
+              "value": "10"
+            }
+          ]
+        },
+        "description": "Search the NASA Image and Video Library. Optional params: q, center, description, description_508, keywords, location, media_type (image,audio,video), nasa_id, page, page_size, photographer, secondary_creator, title, year_start, year_end."
+      },
+      "response": []
+    },
+    {
+      "name": "Get Asset Manifest",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{nasa_base_url}}/asset/as11-40-5874",
+          "host": [
+            "{{nasa_base_url}}"
+          ],
+          "path": [
+            "asset",
+            "as11-40-5874"
+          ]
+        },
+        "description": "Returns the manifest of asset files (original, large, medium, small, thumb) for a given nasa_id."
+      },
+      "response": []
+    },
+    {
+      "name": "Get Asset Metadata Location",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{nasa_base_url}}/metadata/as11-40-5874",
+          "host": [
+            "{{nasa_base_url}}"
+          ],
+          "path": [
+            "metadata",
+            "as11-40-5874"
+          ]
+        },
+        "description": "Returns the location of the metadata.json file for a given nasa_id."
+      },
+      "response": []
+    },
+    {
+      "name": "Get Video Captions Location",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{nasa_base_url}}/captions/172_ISS-Slosh",
+          "host": [
+            "{{nasa_base_url}}"
+          ],
+          "path": [
+            "captions",
+            "172_ISS-Slosh"
+          ]
+        },
+        "description": "Returns the location of the captions file (.vtt) for a video with the given nasa_id."
+      },
+      "response": []
+    },
+    {
+      "name": "Get Album Contents",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{nasa_base_url}}/album/Apollo?page=1",
+          "host": [
+            "{{nasa_base_url}}"
+          ],
+          "path": [
+            "album",
+            "Apollo"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            }
+          ]
+        },
+        "description": "Returns the contents of a NASA album by album name. Supports the page parameter."
+      },
+      "response": []
+    },
+    {
+      "name": "Search Audio and Video",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{nasa_base_url}}/search?q=apollo&media_type=audio,video&page=1&page_size=10",
+          "host": [
+            "{{nasa_base_url}}"
+          ],
+          "path": [
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "apollo"
+            },
+            {
+              "key": "media_type",
+              "value": "audio,video"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "page_size",
+              "value": "10"
+            }
+          ]
+        },
+        "description": "Search the NASA Image and Video Library for audio and video items. media_type accepts a comma-separated list (image, audio, video)."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "nasa_base_url",
+      "value": "https://images-api.nasa.gov"
+    }
+  ]
+}

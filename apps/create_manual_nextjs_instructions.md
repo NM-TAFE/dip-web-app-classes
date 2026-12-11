@@ -23,7 +23,7 @@ Next.js requires `react` and `react-dom` as peer dependencies, so you need to in
 
 ```bash
 # Check for the latest version in the docs
-npm install next@15.5.6 react@18.3.1 react-dom@18.3.1
+npm install next@16.5,1 react@19.3.1 react-dom@19.3.1
 ```
 
 #### **4. Configure Your `package.json` for Next.js**
