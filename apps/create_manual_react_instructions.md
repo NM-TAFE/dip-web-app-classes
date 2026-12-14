@@ -88,7 +88,7 @@ module.exports = {
     // This is an example of how to set headers if you run into any issue with security in browser (i.e Tafe computers)
     // headers: {
     //   "Content-Security-Policy":
-    //     "default-src 'self'; style-src 'self' 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-eval'; connect-src 'self' http://localhost:3000 https://api.nasa.gov; img-src 'self' https://apod.nasa.gov;",
+    //     "default-src 'self'; style-src 'self' 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-eval'; connect-src 'self' http://localhost:3000 https://images-api.nasa.gov; img-src 'self' https://images-api.nasa.gov;",
     // },
 
     historyApiFallback: true,

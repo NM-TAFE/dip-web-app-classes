@@ -5,14 +5,14 @@ function FormComponent() {
   // Define state for form input and visual state
   const [inputValue, setInputValue] = useState(""); // Form input
   // Visual states: 'empty', 'typing', 'submitting', 'success', 'error'
-  // Step 1: Default status to empty by destructuring the useState object
+  // Step 1: Default formStatus to empty by destructuring the useState object
 
   // Handle input change, update visual state
   const handleInputChange = (event) => {
     setInputValue(event.target.value);
-    // Step 2: if the value of the input is greater than zer change the status stateto typing
+    // Step 2: if the value of the input is greater than zer change the formStatus stateto typing
     // if () {
-    // Step 3: Other wise default the status state to empty
+    // Step 3: Other wise default the formStatus state to empty
     // } else {
     //   ;
     // }
@@ -29,7 +29,7 @@ function FormComponent() {
       if (inputValue.length < 5) {
         // Trigger error if input length < 5 characters
       } else {
-        // Step 6: other wise set the status to error
+        // Step 6: other wise set the formStatus to error
         // Trigger success otherwise
       }
     }, 2000);
@@ -39,22 +39,22 @@ function FormComponent() {
   // Step 7: set the state of the input value and stats to empty
   const resetForm = () => {
     // Reset input value
-    // Reset status to empty
+    // Reset formStatus to empty
   };
 
   // useEffect to focus on input field after form submission is complete
   // Step 8 wrap this in a use effect which is dependant on the status
   useEffect(() => {
-    if (status === "error" || status === "success") {
+    if (formStatus === "error" || formStatus === "success") {
       // Automatically focus the input field when there's an error or after success
       document.querySelector("input").focus();
     }
-  }, [status]); // Dependency on the status state
+  }, [formStatus]); // Dependency on the formStatus state
 
   return (
     <div className="container">
       {/* Notice the ternary here */}
-      {status === "success" ? (
+      {formStatus === "success" ? (
         <div className="notification is-success">
           <p>Thank you! Your form has been submitted successfully.</p>
           <button className="button is-primary" onClick={resetForm}>
@@ -68,15 +68,15 @@ function FormComponent() {
             <label className="label">Input</label>
             <div className="control">
               <input
-                className={`input ${status === "error" ? "is-danger" : ""}`}
+                className={`input ${formStatus === "error" ? "is-danger" : ""}`}
                 type="text"
                 value={inputValue}
                 onChange={handleInputChange}
                 placeholder="Enter at least 5 characters"
-                disabled={status === "submitting"}
+                disabled={formStatus === "submitting"}
               />
             </div>
-            {status === "error" && (
+            {formStatus === "error" && (
               <p className="help is-danger">
                 Error: Input must be at least 5 characters long.
               </p>
@@ -87,7 +87,7 @@ function FormComponent() {
               <button
                 className="button is-primary"
                 type="submit"
-                disabled={status === "empty" || status === "submitting"}
+                disabled={formStatus === "empty" || formStatus === "submitting"}
               >
                 Submit
               </button>
@@ -96,11 +96,11 @@ function FormComponent() {
         </form>
       )}
 
-      {/* Status-specific messages */}
-      {status === "submitting" && (
+      {/* formStatus-specific messages */}
+      {formStatus === "submitting" && (
         <p className="notification is-warning">Submitting your form...</p>
       )}
-      {status === "error" && (
+      {formStatus === "error" && (
         <div className="notification is-danger">
           {/* Step 10 connect the button to the handle event function which resets the form */}
           <button className="button is-warning" onClick={resetForm}>

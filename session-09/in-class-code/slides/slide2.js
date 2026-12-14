@@ -1,7 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   const fetchApodButton = document.getElementById("fetch-apod");
   const apodContent = document.getElementById("apod-content");
-  const apiKey = "<DEMO KEY>";
 
   fetchApodButton.addEventListener("click", () => {
     const date = document.getElementById("date").value;
@@ -11,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const thumbs = document.getElementById("thumbs").checked;
 
     // data
-    let apiUrl = `https://api.nasa.gov/planetary/apod?api_key=${apiKey}`;
+    let apiUrl = `https://images-api.nasa.gov`;
 
     if (date) {
       apiUrl += `&date=${date}`;

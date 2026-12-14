@@ -8,8 +8,7 @@ const App = () => {
   const [error, setError] = useState("");
 
   const fetchApodData = async (params) => {
-    const apiKey = "<DEMO KEY>";
-    let apiUrl = `https://api.nasa.gov/planetary/apod?api_key=${apiKey}`;
+    let apiUrl = `https://images-api.nasa.gov`;
 
     for (const key in params) {
       apiUrl += `&${key}=${params[key]}`;

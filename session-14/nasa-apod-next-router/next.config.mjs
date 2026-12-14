@@ -3,10 +3,10 @@ const nextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: 'apod.nasa.gov',
-        port: '',
-        pathname: '/**',
+        protocol: "https",
+        hostname: "images-api.nasa.gov",
+        port: "",
+        pathname: "/**",
       },
     ],
   },
